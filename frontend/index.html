@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AIApexIQ Dashboard</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Race Intelligence</p>
+          <h1>AIApexIQ</h1>
+        </div>
+        <div class="status" id="apiStatus">API checking</div>
+      </header>
+
+      <section class="control-panel" aria-label="Telemetry upload controls">
+        <div class="field file-field">
+          <label for="telemetryFile">Telemetry CSV</label>
+          <input id="telemetryFile" type="file" accept=".csv,text/csv" />
+        </div>
+        <div class="field">
+          <label for="targetRaceLaps">Target laps</label>
+          <input id="targetRaceLaps" type="number" min="4" value="20" />
+        </div>
+        <div class="field">
+          <label for="safetyMargin">Safety fuel</label>
+          <input id="safetyMargin" type="number" min="0" step="0.1" value="1.5" />
+        </div>
+        <button id="analyzeButton" class="primary-button" type="button">Analyze</button>
+        <button id="sampleButton" class="secondary-button" type="button">Sample</button>
+        <button id="exportJsonButton" class="secondary-button" type="button" style="display:none;">Export JSON</button>
+        <button id="exportTextButton" class="secondary-button" type="button" style="display:none;">Export Report</button>
+      </section>
+
+      <section class="metric-grid" aria-label="Session metrics">
+        <article class="metric-tile">
+          <span>Session</span>
+          <strong id="sessionId">-</strong>
+        </article>
+        <article class="metric-tile">
+          <span>Total laps</span>
+          <strong id="totalLaps">-</strong>
+        </article>
+        <article class="metric-tile">
+          <span>Fastest lap</span>
+          <strong id="fastestLap">-</strong>
+        </article>
+        <article class="metric-tile accent">
+          <span>Fuel status</span>
+          <strong id="fuelStatus">-</strong>
+        </article>
+      </section>
+
+      <section class="dashboard-grid">
+        <article class="panel lap-panel">
+          <div class="panel-heading">
+            <h2>Lap Summary</h2>
+            <span id="lapCountLabel">No session</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Lap</th>
+                  <th>Time</th>
+                  <th>Avg speed</th>
+                  <th>Fuel</th>
+                </tr>
+              </thead>
+              <tbody id="lapTableBody">
+                <tr>
+                  <td colspan="4">Run an analysis to populate lap data.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="panel chart-panel">
+          <div class="panel-heading">
+            <h2>Lap Pace</h2>
+            <span>seconds</span>
+          </div>
+          <div id="lapChart" class="chart-empty">No chart data</div>
+        </article>
+
+        <article class="panel insight-panel">
+          <div class="panel-heading">
+            <h2>Driving Insights</h2>
+            <span id="insightCount">0 detected</span>
+          </div>
+          <div id="insightList" class="insight-list">
+            <p>No insights yet.</p>
+          </div>
+        </article>
+
+        <article class="panel fuel-panel">
+          <div class="panel-heading">
+            <h2>Fuel Strategy</h2>
+            <span id="fuelCanFinish">-</span>
+          </div>
+          <dl class="fuel-list">
+            <div>
+              <dt>Average fuel per lap</dt>
+              <dd id="avgFuel">-</dd>
+            </div>
+            <div>
+              <dt>Current fuel</dt>
+              <dd id="currentFuel">-</dd>
+            </div>
+            <div>
+              <dt>Estimated laps remaining</dt>
+              <dd id="lapsRemaining">-</dd>
+            </div>
+            <div>
+              <dt>Fuel needed</dt>
+              <dd id="fuelNeeded">-</dd>
+            </div>
+          </dl>
+          <p class="strategy-callout" id="strategyRecommendation">
+            Run an analysis to generate a race fuel recommendation.
+          </p>
+        </article>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
